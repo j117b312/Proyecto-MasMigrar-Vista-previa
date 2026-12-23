@@ -1,0 +1,393 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.7 Poppins,
+    sans-serif;
+  color: #555;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2 {
+  font-family: "Playfair Display", serif;
+  line-height: 1.3;
+  color: #333;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+h2 {
+  font-size: 2.2rem;
+}
+b {
+  color: #ecba60;
+  letter-spacing: 2px;
+}
+.wrap {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px 20px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-weight: 600;
+}
+.logo {
+  font:
+    700 1.8rem "Playfair Display",
+    serif;
+  color: #b8862f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.logo img {
+  height: 96px;
+  width: auto;
+}
+.logo small {
+  font:
+    0.7rem Poppins,
+    sans-serif;
+  letter-spacing: 2px;
+}
+header {
+  background: #2f2f2f;
+  color: #bbb;
+}
+header .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+nav {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+nav .on,
+nav a:hover {
+  color: #ecba60;
+}
+.btn {
+  display: inline-block;
+  border: 1px solid #888;
+  padding: 10px 22px;
+  font-weight: 600;
+  color: #fff;
+}
+.oro {
+  background: #ecba60;
+  border: 0;
+}
+.negro {
+  background: #000;
+  border: 0;
+}
+.hero {
+  background: #2f2f2f;
+  color: #fff;
+  text-align: center;
+  padding: 80px 0;
+}
+.hero h1 {
+  color: #fff;
+}
+.libro {
+  background:
+    linear-gradient(#0006, #0006),
+    url(img/4.png) center/cover;
+  padding: 160px 0;
+}
+.hero .izq {
+  text-align: left;
+}
+.izq h1,
+.izq p {
+  max-width: 600px;
+}
+.dos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 48px;
+  align-items: start;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+.foto img {
+  width: 100%;
+}
+.foto span {
+  display: none;
+}
+.foto.sin {
+  border: 2px dashed #ccc;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+}
+.foto.sin span {
+  display: block;
+}
+details {
+  border: 1px dashed #ddd;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px #0001;
+}
+summary {
+  cursor: pointer;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+.cards article {
+  border: 1px solid #eee;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.cards .btn {
+  margin-top: auto;
+}
+.pocas {
+  max-width: 760px;
+}
+.precio {
+  font:
+    700 4.5rem "Playfair Display",
+    serif;
+  color: #000;
+}
+.precio small {
+  font:
+    600 0.8rem Poppins,
+    sans-serif;
+  color: #ecba60;
+}
+.contacto {
+  border: 2px dashed #ccc;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.falta {
+  background: #fff3cd;
+  padding: 12px;
+  color: #664d03;
+}
+footer {
+  font-size: 0.85rem;
+}
+
+/* ---------- Adornos sutiles ---------- */
+:root {
+  --oro: #ecba60;
+  --oro-osc: #b8862f;
+}
+html {
+  scroll-behavior: smooth;
+}
+::selection {
+  background: var(--oro);
+  color: #222;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 2px solid var(--oro);
+  transition: box-shadow 0.3s;
+}
+header.fijo {
+  box-shadow: 0 6px 20px #0004;
+}
+header .wrap {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+nav a {
+  position: relative;
+  transition: color 0.25s;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--oro);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+nav a:hover::after,
+nav a:focus-visible::after,
+nav a.on::after {
+  transform: scaleX(1);
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 3px;
+}
+.btn {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #0003;
+}
+.negro:hover {
+  background: var(--oro);
+  color: #111;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero:not(.libro) {
+  background: linear-gradient(135deg, #242424, #383838);
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 3px;
+  background: var(--oro-osc);
+  transform: rotate(-32deg);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.hero::before {
+  left: -120px;
+  bottom: 70px;
+}
+.hero::after {
+  right: -120px;
+  top: 70px;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #e8cc7a, var(--oro-osc));
+}
+[style*="center"] h2::after,
+.contacto h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+.foto img {
+  display: block;
+  box-shadow:
+    14px 14px 0 -4px #fff,
+    14px 14px 0 0 var(--oro);
+}
+.foto {
+  padding-right: 14px;
+}
+ul li::marker {
+  color: var(--oro-osc);
+}
+.ayuda h3 {
+  counter-increment: paso;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+}
+.ayuda {
+  counter-reset: paso;
+}
+.ayuda h3::before {
+  content: counter(paso);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--oro);
+  color: #fff;
+}
+.cards article {
+  background: #fff;
+  border-top: 3px solid var(--oro);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.cards article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px #0001;
+}
+details {
+  transition: border-color 0.25s;
+}
+details[open],
+details:hover {
+  border-color: var(--oro);
+}
+.contacto {
+  border-color: var(--oro);
+  background: #fdf9f0;
+  scroll-margin-top: 120px;
+}
+
+/* Aparición al desplazarse (solo si hay JavaScript) */
+.oculto {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.aparece {
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+@media (max-width: 640px) {
+  header .wrap {
+    gap: 10px;
+  }
+  nav {
+    gap: 16px;
+    font-size: 0.9rem;
+  }
+  .oro {
+    padding: 6px 14px;
+  }
+  .hero {
+    padding: 56px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
